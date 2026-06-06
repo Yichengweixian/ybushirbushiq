@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+*.zip
+*.url
+*.txt
+!字体授权说明.txt
+.claude/

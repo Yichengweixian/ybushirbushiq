@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>漂流人间</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="container">
+
+    <!-- 第 3 层：背景图 -->
+    <div id="bg-layer"></div>
+
+    <!-- 第 1 层：交互内容 -->
+    <div id="content-layer">
+      <!-- 第 1 页：人物 + 按钮 -->
+      <div id="page1-group">
+        <img id="char-img" src="" alt="" />
+        <img id="btn-start" src="" alt="" />
+      </div>
+      <!-- 第 2-6 页文字 -->
+      <div id="text-box">
+        <p id="text-big"></p>
+        <p id="text-small"></p>
+      </div>
+    </div>
+
+    <!-- 第 2 层：雨丝动画（预留，暂不实现） -->
+    <div id="rain-layer"></div>
+
+  </div>
+
+  <audio id="bgm" loop preload="auto"></audio>
+
+  <script src="main.js"></script>
+</body>
+</html>
