@@ -101,9 +101,9 @@ html, body {
 /* 人物 — 底部偏右 */
 #welcome-char {
   position: absolute;
-  left: 62%;
-  bottom: 5%;
-  max-height: 55vh;
+  left: 60%;
+  bottom: 3%;
+  max-height: 65vh;
   width: auto;
   transform: translateX(0);
 }
@@ -193,9 +193,10 @@ html, body {
 /* 图片 — 不可交互，居中 + 入场动画 */
 #char-img {
   display: block;
-  max-width: 30vw;
+  width: 25vw;
+  max-width: 280px;
   height: auto;
-  margin: 0 auto 16px auto;
+  margin: 0 auto 12px auto;
   pointer-events: none;
   user-select: none;
   animation: charIn 1s ease-out both;
@@ -209,8 +210,8 @@ html, body {
 /* 按钮 — 入场 + 呼吸脉冲 */
 #btn-start {
   display: block;
-  width: 30vw;
-  max-width: 360px;
+  width: 25vw;
+  max-width: 280px;
   height: auto;
   margin: 0 auto;
   cursor: pointer;
