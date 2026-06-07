@@ -15,20 +15,33 @@
 
     <!-- 第 1 层：交互内容 -->
     <div id="content-layer">
+
+      <!-- 第 0 页：欢迎页 -->
+      <div id="welcome-group">
+        <div id="dialog-box">
+          <p id="dialog-text"></p>
+          <span id="dialog-cursor">_</span>
+        </div>
+        <img id="welcome-char" src="" alt="" />
+      </div>
+
       <!-- 第 1 页：人物 + 按钮 -->
       <div id="page1-group">
         <img id="char-img" src="" alt="" />
         <img id="btn-start" src="" alt="" />
       </div>
-      <!-- 第 2-6 页文字 -->
+      <!-- 第 2-7 页文字 -->
       <div id="text-box">
-        <p id="text-big"></p>
-        <p id="text-small"></p>
+        <div id="text-inner">
+          <p id="text-big"></p>
+          <p id="text-small"></p>
+        </div>
       </div>
     </div>
 
-    <!-- 第 2 层：雨丝动画（预留，暂不实现） -->
+    <!-- 第 2 层：雨丝 + 飞溅 -->
     <div id="rain-layer"></div>
+    <div id="splash-layer"></div>
 
   </div>
 

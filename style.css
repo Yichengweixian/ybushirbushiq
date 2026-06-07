@@ -64,22 +64,14 @@ html, body {
   overflow: hidden;
 }
 
-.rain-line {
+/* ---- 飞溅层 ---- */
+#splash-layer {
   position: absolute;
-  width: 4px;
-  background: rgba(0, 0, 0, 0.35);
-  top: 0;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 4;
   pointer-events: none;
-  transform-origin: top center;
-}
-
-@keyframes rainFall {
-  from {
-    transform: translateY(-120px) translateX(40vw) rotate(35deg);
-  }
-  to {
-    transform: translateY(calc(100vh + 120px)) translateX(-40vw) rotate(35deg);
-  }
+  overflow: hidden;
 }
 
 /* ---- 第 1 层：交互内容 ---- */
@@ -91,7 +83,98 @@ html, body {
 }
 
 /* ========================================
-   第 1 页：图片 + 按钮组 — 水平居中，1/3 靠下
+   第 0 页：欢迎页 — 人物蹦跳 + 像素对话框
+   ======================================== */
+
+#welcome-group {
+  display: none;
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 5;
+}
+
+#welcome-group.show {
+  display: block;
+}
+
+/* 人物 — 底部偏右 */
+#welcome-char {
+  position: absolute;
+  left: 62%;
+  bottom: 5%;
+  max-height: 55vh;
+  width: auto;
+  transform: translateX(0);
+}
+
+/* 入场蹦跳 */
+#welcome-char.bounce-in {
+  animation: bounceIn 1.2s ease-out forwards;
+}
+
+@keyframes bounceIn {
+  0%   { transform: translateX(120vw) translateY(0); }
+  18%  { transform: translateX(35vw) translateY(-70px); }
+  35%  { transform: translateX(10vw) translateY(0); }
+  55%  { transform: translateX(3vw)  translateY(-55px); }
+  75%  { transform: translateX(0)    translateY(0); }
+  88%  { transform: translateX(0)    translateY(-35px); }
+  100% { transform: translateX(0)    translateY(0); }
+}
+
+/* 离场蹦跳 — 水平翻转，从左向右出场 */
+#welcome-char.bounce-out {
+  animation: bounceOut 1.2s ease-in forwards;
+}
+
+@keyframes bounceOut {
+  0%   { transform: translateX(0)     translateY(0) scaleX(-1); }
+  18%  { transform: translateX(8vw)   translateY(-35px) scaleX(-1); }
+  35%  { transform: translateX(20vw)  translateY(0) scaleX(-1); }
+  55%  { transform: translateX(35vw)  translateY(-55px) scaleX(-1); }
+  75%  { transform: translateX(55vw)  translateY(0) scaleX(-1); }
+  90%  { transform: translateX(80vw)  translateY(-70px) scaleX(-1); }
+  100% { transform: translateX(130vw) translateY(0) scaleX(-1); }
+}
+
+/* 像素风对话框 — 人物左上边 */
+#dialog-box {
+  display: none;
+  position: absolute;
+  left: 20%;
+  top: 12%;
+  width: 55vw;
+  max-width: 640px;
+  background: #fefefa;
+  border: 5px solid #333;
+  box-shadow: 5px 5px 0 #333, inset -2px -2px 0 #999, inset 2px 2px 0 #fff;
+  padding: 22px 30px;
+  font-family: '851GBaiMarker', monospace;
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  line-height: 2;
+  color: #222;
+}
+
+#dialog-box.show {
+  display: block;
+}
+
+/* 打字光标 */
+#dialog-cursor {
+  display: inline;
+  animation: cursorBlink 0.6s step-end infinite;
+  font-weight: bold;
+  color: #333;
+}
+
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+/* ========================================
+   第 1 页：图片 + 按钮组
    ======================================== */
 
 #page1-group {
@@ -107,38 +190,56 @@ html, body {
   display: block;
 }
 
-/* 图片 — 不可交互，居中 */
+/* 图片 — 不可交互，居中 + 入场动画 */
 #char-img {
   display: block;
-  max-width: 35vw;
+  max-width: 45vw;
   height: auto;
   margin: 0 auto 20px auto;
   pointer-events: none;
   user-select: none;
+  animation: charIn 1s ease-out both;
 }
 
-/* 按钮 — 可交互，居中 */
+@keyframes charIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 按钮 — 入场 + 呼吸脉冲 */
 #btn-start {
   display: block;
-  width: 35vw;
-  max-width: 420px;
+  width: 45vw;
+  max-width: 540px;
   height: auto;
   margin: 0 auto;
   cursor: pointer;
-  transition: transform 0.2s ease, filter 0.2s ease;
+  animation: btnIn 0.8s ease-out 0.3s both, btnPulse 3s ease-in-out 1.5s infinite;
+  transition: filter 0.2s ease;
+}
+
+@keyframes btnIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes btnPulse {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.15) drop-shadow(0 0 8px rgba(255,255,255,0.3)); }
 }
 
 #btn-start:hover {
-  transform: scale(1.04);
-  filter: brightness(1.1);
+  filter: brightness(1.2) drop-shadow(0 0 12px rgba(255,255,255,0.4));
+  animation: btnIn 0.8s ease-out 0.3s both;
+  cursor: pointer;
 }
 
 #btn-start:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 /* ========================================
-   第 2-6 页：文字 — 整体居中
+   第 2-6 页：文字 — 居中 + 风中摇摆
    ======================================== */
 
 #text-box {
@@ -146,24 +247,128 @@ html, body {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  color: #fff;
   width: 80vw;
   max-width: 560px;
+}
+
+/* 内层做摇摆动画，外层做居中定位 */
+#text-inner {
+  transform: translate(-50%, -50%);
+  animation: swayInWind 5s ease-in-out infinite;
+  text-align: center;
+  color: #fff;
   line-height: 1.8;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+
+@keyframes swayInWind {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-0.6deg) translateX(-1px); }
+  25%      { transform: translate(-50%, -50.3%) rotate(0.3deg) translateX(1px); }
+  50%      { transform: translate(-50%, -49.7%) rotate(0.8deg) translateX(-1px); }
+  75%      { transform: translate(-50%, -50.2%) rotate(-0.4deg) translateX(2px); }
 }
 
 #text-big {
-  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
   letter-spacing: 0.06em;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
+  animation: textFadeIn 1s ease-out both;
 }
 
 #text-small {
-  font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
   letter-spacing: 0.04em;
   opacity: 0.75;
+  animation: textFadeIn 1s ease-out 0.2s both;
+}
+
+@keyframes textFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================
+   雨滴— 渐变色水痕
+   ======================================== */
+
+.raindrop {
+  position: absolute;
+  top: -150px;
+  pointer-events: none;
+  border-radius: 0 0 2px 2px;
+}
+
+/* 远景 — 细、淡、慢 */
+.rain-faint {
+  width: 1px;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    rgba(255,255,255,0.1) 20%,
+    rgba(255,255,255,0.2) 50%,
+    rgba(255,255,255,0.05) 90%,
+    transparent 100%
+  );
+  animation: dropFaint linear infinite;
+}
+
+@keyframes dropFaint {
+  from { transform: translateY(0)    translateX(calc(var(--wx) * 1)) rotate(var(--ra)); }
+  to   { transform: translateY(110vh) translateX(calc(var(--wx) * -1)) rotate(var(--ra)); }
+}
+
+/* 中景 — 正常 */
+.rain-normal {
+  width: 2px;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    rgba(255,255,255,0.15) 15%,
+    rgba(255,255,255,0.3) 50%,
+    rgba(255,255,255,0.1) 85%,
+    transparent 100%
+  );
+  animation: dropNorm linear infinite;
+}
+
+@keyframes dropNorm {
+  from { transform: translateY(0)    translateX(calc(var(--wx) * 1.2)) rotate(var(--ra)); }
+  to   { transform: translateY(110vh) translateX(calc(var(--wx) * -1.2)) rotate(var(--ra)); }
+}
+
+/* 近景 — 粗、亮、快 */
+.rain-bold {
+  width: 3px;
+  background: linear-gradient(to bottom,
+    transparent 0%,
+    rgba(255,255,255,0.2) 10%,
+    rgba(255,255,255,0.45) 50%,
+    rgba(255,255,255,0.15) 85%,
+    transparent 100%
+  );
+  animation: dropBold linear infinite;
+}
+
+@keyframes dropBold {
+  from { transform: translateY(0)    translateX(calc(var(--wx) * 1.5)) rotate(var(--ra)); }
+  to   { transform: translateY(110vh) translateX(calc(var(--wx) * -1.5)) rotate(var(--ra)); }
+}
+
+/* ========================================
+   地面飞溅
+   ======================================== */
+
+.splash-dot {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: splashPop 0.5s ease-out forwards;
+}
+
+@keyframes splashPop {
+  0%   { transform: translate(0, 0) scale(1);    opacity: 0.9; }
+  100% { transform: translate(var(--sx), var(--sy)) scale(2.5); opacity: 0; }
 }
 
 /* ========================================
@@ -178,9 +383,9 @@ html, body {
     width: 88vw;
   }
   #text-big {
-    font-size: 1.1rem;
+    font-size: 1.3rem;
   }
   #text-small {
-    font-size: 0.85rem;
+    font-size: 0.95rem;
   }
 }
