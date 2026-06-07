@@ -151,7 +151,7 @@ html, body {
   box-shadow: 5px 5px 0 #333, inset -2px -2px 0 #999, inset 2px 2px 0 #fff;
   padding: 22px 30px;
   font-family: '851GBaiMarker', monospace;
-  font-size: clamp(0.8rem, 1.3vw, 0.9rem);
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
   line-height: 2;
   color: #222;
 }
@@ -193,10 +193,10 @@ html, body {
 /* 图片 — 不可交互，居中 + 入场动画 */
 #char-img {
   display: block;
-  width: 25vw;
-  max-width: 280px;
+  width: 35vw;
+  max-width: 400px;
   height: auto;
-  margin: 0 auto 12px auto;
+  margin: 0 auto 16px auto;
   pointer-events: none;
   user-select: none;
   animation: charIn 1s ease-out both;
@@ -210,8 +210,8 @@ html, body {
 /* 按钮 — 入场 + 呼吸脉冲 */
 #btn-start {
   display: block;
-  width: 25vw;
-  max-width: 280px;
+  width: 35vw;
+  max-width: 400px;
   height: auto;
   margin: 0 auto;
   cursor: pointer;
