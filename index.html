@@ -3,20 +3,57 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>我想你了</title>
+  <style>
+    @font-face {
+      font-family: 'GBaiMark';
+      src: url('assets/851 GBai 马克笔体/851 GBai 马克笔体.ttf') format('truetype');
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    p {
+      font-family: 'GBaiMark', sans-serif;
+      font-size: 2rem;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <p>我想你了，你能来找我吗</p>
+</body>
+</html>
+
+<!--
+  ==================== 原内容已注释 ====================
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
   <title>漂流人间</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
+  <a id="back-to-map" href="game.html" title="返回时光地图">◀ 地图</a>
+
   <div id="container">
 
-    <!-- 第 3 层：背景图 -->
     <div id="bg-layer"></div>
 
-    <!-- 第 1 层：交互内容 -->
     <div id="content-layer">
 
-      <!-- 第 0 页：欢迎页 -->
       <div id="welcome-group">
         <div id="dialog-box">
           <p id="dialog-text"></p>
@@ -25,12 +62,11 @@
         <img id="welcome-char" src="" alt="" />
       </div>
 
-      <!-- 第 1 页：人物 + 按钮 -->
       <div id="page1-group">
         <img id="char-img" src="" alt="" />
         <img id="btn-start" src="" alt="" />
       </div>
-      <!-- 第 2-7 页文字 -->
+
       <div id="text-box">
         <div id="text-inner">
           <p id="text-big"></p>
@@ -39,7 +75,6 @@
       </div>
     </div>
 
-    <!-- 第 2 层：雨丝 + 飞溅 -->
     <div id="rain-layer"></div>
     <div id="splash-layer"></div>
 
@@ -50,3 +85,4 @@
   <script src="main.js"></script>
 </body>
 </html>
+-->
